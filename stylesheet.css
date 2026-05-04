@@ -1,0 +1,106 @@
+/*
+ * stylesheet.css — Active App Indicator
+ *
+ * Styles for the left-panel active app indicator.
+ *
+ * GNOME Shell loads this file automatically when the extension is enabled.
+ * All class names here must match the style_class values set in extension.js.
+ *
+ * Design goals:
+ *   • Blend naturally with the default GNOME Shell panel aesthetic
+ *   • Provide clean spacing between the icon and the label
+ *   • Show a subtle hover/active state for better interactivity feedback
+ *   • Keep the label width reasonable so it doesn't crowd the panel
+ *
+ * Notes on GNOME Shell CSS:
+ *   • Lengths accept px and em; unitless integers are valid for opacity (0–255).
+ *   • Clutter does not support CSS transforms (transform: / translate()).
+ *     Physical layout shifts must use margin/padding instead.
+ *   • St.Label ellipsization is set programmatically (clutter_text.ellipsize),
+ *     not via CSS — max-width here only constrains the layout box.
+ */
+
+/* ── Outer box (icon + label container) ──────────────────────────────────── */
+
+.app-menu-box {
+    /* Horizontal spacing between the icon and the label */
+    spacing: 6px;
+
+    /* Vertical padding keeps the button height flush with other indicators */
+    padding: 0 4px;
+}
+
+/* ── Application icon ─────────────────────────────────────────────────────── */
+
+.app-menu-icon {
+    icon-size: 16px;
+
+    /*
+     * Opacity as an integer 0–255 (GNOME Shell / Clutter CSS convention).
+     * 0.86 × 255 ≈ 219 — a subtle desaturation for the placeholder state.
+     */
+    opacity: 219;
+}
+
+/* ── Application name label ───────────────────────────────────────────────── */
+
+.app-menu-label {
+    /*
+     * Constrains the layout box so long names don't crowd the panel centre.
+     * Ellipsization itself is handled in JS (clutter_text.ellipsize = END).
+     */
+    max-width: 200px;
+
+    /* Inherit the panel's text colour so the label adapts to user themes */
+    color: inherit;
+
+    /* Slightly heavier weight than the clock for readability */
+    font-weight: 600;
+
+    /* Match the panel's standard font size */
+    font-size: 0.9em;
+}
+
+/* ── Hover state ──────────────────────────────────────────────────────────── */
+
+/*
+ * PanelMenu.Button sets .panel-button on its root actor.
+ * GNOME Shell applies :hover automatically on mouse-over.
+ */
+
+.panel-button:hover .app-menu-label {
+    /* Brighten the label on hover for tactile feedback */
+    color: white;
+}
+
+.panel-button:hover .app-menu-icon {
+    /* Restore full opacity when hovered */
+    opacity: 255;
+}
+
+/* ── Active / pressed state ───────────────────────────────────────────────── */
+
+/*
+ * Clutter does NOT support CSS transform/translate, so we simulate a
+ * "press" effect with a small top margin instead of translation-y.
+ */
+.panel-button:active .app-menu-box,
+.panel-button.active .app-menu-box {
+    margin-top: 1px;
+}
+
+/* ── Popup menu — Quit item ───────────────────────────────────────────────── */
+
+/*
+ * .app-menu-quit-item is added via add_style_class_name() in extension.js.
+ * Uses a muted red to signal a destructive action without being alarming.
+ * The :hover rule preserves the highlight so it remains readable on focus.
+ */
+.app-menu-quit-item {
+    color: #e06c75;
+}
+
+.app-menu-quit-item:hover,
+.app-menu-quit-item:focus {
+    color: #ff8b96;
+}

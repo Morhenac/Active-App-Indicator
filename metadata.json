@@ -1,0 +1,14 @@
+{
+    "uuid": "active-app-indicator@morhenac",
+    "name": "Active App Indicator",
+    "description": "Displays the focused application's icon and name in the left side of the GNOME top bar. Click the indicator to access App Details (opens in GNOME Software) or Quit the current application. Fully compatible with GNOME Shell 45 and later.",
+    "version": 1,
+    "shell-version": [
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50"
+    ]
+}
